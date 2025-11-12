@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body class="bg-gradient-to-br from-indigo-100 to-pink-100 font-sans">
+    <div class="grid place-content-center h-screen">
+        <div class="border border-black rounded-lg p-11 drop-shadow-lg">
+            <form action="{{url_for('main.register')}}" method="POST">
+                <div class="my-4">
+                    <label for="uname">Username</label><br>
+                    <input type="text" name="username" id="uname" class="px-2 py-1 hover:ring-2 focus:outline-none hover:ring-black focus:ring-transparent rounded-lg">
+                </div>
+                <div class="my-4">
+                    <label for="email">Email</label><br>
+                    <input type="email" name="email" id="email" class="px-2 py-1 hover:ring-2 focus:outline-none hover:ring-black focus:ring-transparent rounded-lg">
+                </div>
+                <div class="my-4">
+                    <label for="pass">Password</label><br>
+                    <input type="password" name="password" id="pass" class="px-2 py-1 hover:ring-2 focus:outline-none hover:ring-black focus:ring-transparent rounded-lg">
+                </div>
+                <div class="my-4">
+                    <label for="confirm_pass">Confirm Password</label><br>
+                    <input type="password" name="confirm_pass" id="confirm_pass" class="px-2 py-1 hover:ring-2 focus:outline-none hover:ring-black focus:ring-transparent rounded-lg">
+                </div>
+                <div>
+                    <button type="submit" class="p-4 py-2 text-white bg-black font-semibold rounded-lg hover:bg-white hover:text-black focus:outline-none hover:ring-2 hover:ring-gray-900 hover:ring-opacity-75">
+                        Register
+                    </button>
+                </div>
+                <div class="mt-4">
+                    Already have an account?
+                    <a href="{{url_for('main.login')}}" class="text-blue-600 hover:underline">Login here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

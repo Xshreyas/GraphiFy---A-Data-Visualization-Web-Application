@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About us</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="shortcut icon" href="./assets/logo/EasyCS.png" type="image/x-icon">
+</head>
+<body class="bg-gray-900 text-white">
+    <nav class="bg-gray-300 p-3 items-center inline-flex w-full text-black">
+        <div class="container flex min-w-full">
+            <div class="flex-grow">
+                <div class="flex gap-0">
+                    <div class="p-[1px] bg-red-700">
+                    </div>
+                    <a href="./index.html" class="grid place-content-start h-full mt-2">
+                        <h2 class="font-serif text-4xl ">EasyCS</h2>
+                    </a>
+                </div>
+            </div>
+            <!-- desktop Menu -->
+            <div class="md:inline-flex hidden px-5 py-3 text-gray-700 border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-800 dark:border-gray-700">
+                <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse gap-5">
+                    <li class="inline-flex items-center">
+                      <button onclick="openhome()">
+                          <a href="#" class="ms-1 text-2xl font-medium text-gray-700 hover:text-blue-600 md:ms-2 dark:text-gray-400 dark:hover:text-white">Home</a>
+                      </button>
+                    </li>
+                    <li>
+                      <div class="flex items-center">
+                        <button onclick="openprod()">
+                          <a href="#" class="ms-1 text-2xl font-medium text-gray-700 hover:text-blue-600 md:ms-2 dark:text-gray-400 dark:hover:text-white">Contents</a>
+                        </button>
+                      </div>
+                    </li>
+                    <li aria-current="page">
+                      <div class="flex items-center">
+                        <button onclick="openabout()">
+                          <a href="#" class="ms-1 text-2xl font-medium text-gray-700 hover:text-blue-600 md:ms-2 dark:text-gray-400 dark:hover:text-white">About us</a>
+                        </button>
+                      </div>
+                    </li>
+                    <li aria-current="page">
+                      <div class="flex items-center">
+                        <button onclick="opencont()">
+                          <a href="#" class="ms-1 text-2xl font-medium text-gray-700 hover:text-blue-600 md:ms-2 dark:text-gray-400 dark:hover:text-white">Contact us</a>
+                        </button>
+                      </div>
+                    </li>
+                  </ol>
+            </div>
+            <!-- Mobile Menu -->
+             <div class="flex">
+                <button id="dropdownButton" class="bg-gray-800 text-xl block p-3 text-gray-400 hover:text-white rounded-md sm:hidden ease-in-out transition">
+                    Menu
+                </button>
+                <ul id="dropdownMenu" class="bg-gray-800 text-gray-400 hover:text-white hidden absolute right-1 border border-black rounded-md mt-[60px] w-[150px] px-[10px] py-[10px] text-xl ease-in-out transition">
+                     <li>
+                        <button onclick="openhome()" class="text-gray-400 hover:text-white p-[15px] w-full h-full  ease-in-out transition rounded-md">
+                            Home
+                        </button>
+                    </li>
+                     <hr>
+                     <li>
+                        <button onclick="openprod()" class="text-gray-400 hover:text-white p-[15px] w-full h-full ease-in-out transition rounded-md">
+                            Content
+                        </button>
+                     </li>
+                     <hr>
+                     <li>
+                        <button onclick="openabout()" class="text-gray-400 hover:text-white p-[15px] w-full ease-in-out transition rounded-md">
+                            About us
+                        </button>
+                     </li>
+                     <hr>
+                     <li>
+                        <button onclick="opencont()" class="text-gray-400 hover:text-white p-[15px] w-full ease-in-out transition rounded-md">
+                            Contact Us
+                        </button>
+                     </li>
+                     
+                </ul>
+            </div>
+        </div>
+    </nav>
+<!-- Navigation bar end -->
+<div class="container mx-auto px-4 py-16">
+    <div class="text-center">
+        <h1 class="text-5xl font-bold  underline underline-offset-8 decoration-1">
+            <span class=" text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-purple-600 "> About Our Online Library </span></h1></div><br><br>
+        <p class="antialiased tracking-wide text-lg  mb-8 whitespace-normal "> Welcome to Our Online library , you're go-to source for a wide selection of digital books , journals , and educational resources . Our online library makes it easy to access a variety of materials for reading and research , anytime and anywhere . We focus on providing a simple and user-friendly experience with advanced search features , personalized recommendations , and a secure platform . where knowledge is just a click away .
+        </p>
+        <button class="h-30 w-30 flex justify-items-start items-center  bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded"> View Our Contents </button>
+    </div>
+    <div class="mt-3 align-content: space-evenly padding-left: 4px mb-10 ">
+        <h2 class="text-2xl font-bold mb-10 ml-18 pl-16 underline underline-offset-8 decoration-1 "> What We Do :</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pl-6 pr-6 mb-10">
+            <div class="bg-gray-800 rounded-md p-6">
+                <div class="flex items-center mb-4">
+                    <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.031 2.031L9 17.219v.071c0 1.621 1.322 2.929 2.929 2.929c1.607 0 2.928-1.308 2.928-2.929v-.071L15.232 9.768m-3.536 3.536l-3.536 3.536m2.031-2.031L17 13.781c.524.524 1.322.524 1.845 0l1.845-1.845"></path></svg>
+                    <h3 class="ml-2 text-xl font-bold"> 
+                        <span class="text-transparent pl-4 bg-clip-text bg-gradient-to-r from-red-500 to-purple-600"> PRIVATE AND SECURED </span></h3>
+                </div>
+                <p class="text-white"> Your data and personal information are fully protected with advanced security measures , ensuring complete confidentiality and privacy .
+                </p>
+            </div>
+            <div class="bg-gray-800 rounded-md p-6 justify-between">
+                <div class="flex items-center mb-4">
+                    <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.031 2.031L9 17.219v.071c0 1.621 1.322 2.929 2.929 2.929c1.607 0 2.928-1.308 2.928-2.929v-.071L15.232 9.768m-3.536 3.536l-3.536 3.536m2.031-2.031L17 13.781c.524.524 1.322.524 1.845 0l1.845-1.845"></path></svg>
+                    <h3 class="ml-2 text-xl font-bold">
+                        <span class="text-transparent pl-4 bg-clip-text bg-gradient-to-r from-red-500 to-purple-600">  SIMPLE FAST AND GENUINE </span></h3>
+                </div>
+                <p class="text-white"> The service is designed to be user-friendly , allowing you to quickly and efficiently complete tasks without hassle , all with genuine platform .
+                </p>
+            </div>
+            <div class="bg-gray-800 rounded-md  pr-6 p-6 space-y-px ">
+                <div class="flex items-center mb-4 space-y-px pr-6 P-6">
+                    <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.031 2.031L9 17.219v.071c0 1.621 1.322 2.929 2.929 2.929c1.607 0 2.928-1.308 2.928-2.929v-.071L15.232 9.768m-3.536 3.536l-3.536 3.536m2.031-2.031L17 13.781c.524.524 1.322.524 1.845 0l1.845-1.845"></path></svg>
+                    <h3 class=" ml-2 text-xl font-bold"> 
+                        <span class=" text-transparent pl-4 bg-clip-text bg-gradient-to-r from-red-500 to-purple-600">100% SATISFACTION </span> </h3>
+                </div>
+                <p class="text-white"> We prioritize customer satisfaction , ensuring that all services meet or exceed expectations , with full guarantees in place for quality and satisfaction .
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Scripting part -->
+    <script>
+        document.getElementById('dropdownButton').addEventListener('click', function() {
+          const menu = document.getElementById('dropdownMenu');
+          menu.classList.toggle('hidden');
+          menu.classList.toggle('visible');
+        });
+
+        // Hide menu when clicking outside of it
+    document.addEventListener('click', function(event) {
+      const menu = document.getElementById('dropdownMenu');
+      const button = document.getElementById('dropdownButton');
+
+      if (!menu.contains(event.target) && !button.contains(event.target)) {
+        menu.classList.add('hidden');
+        menu.classList.remove('visible');
+      }
+    });
+
+    function openabout(){
+        window.open("about.html","_self");
+    }
+
+    function openprod(){
+        window.open("product.html","_self");
+    }
+
+    function openhome(){
+        window.open("index.html","_self");
+    }
+
+    function opencont(){
+        window.open("contact.html","_self");
+    }
+      </script>
+</body>
+</html>

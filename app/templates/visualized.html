@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualization</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        #dynamicDiv {
+            display: none;
+        }
+
+        input[name="graph_type"][value="Pie"]:checked~#dynamicDiv {
+            display: block !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="grid place-content-center relative w-screen">
+        <div class="relative flex justify-center w-screen">
+            <div class="flex flex-col justify-center">
+                <button class="items-center absolute left-4">
+                    Home
+                </button>
+            </div>
+            <div class="">
+                <a href="{{url_for('main.index')}}">
+                    <div class="text-4xl font-bold text-indigo-600">
+                        Graphify
+                    </div>
+                </a>
+            </div>
+        </div>
+        <form action="/csvfile" method="post" enctype="multipart/form-data">
+            <div class="flex w-screen gap-7 mt-8 p-5">
+                <div>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="graph_type" value="Bar" class="hidden peer">
+                        <img src="../static/images/charts/bar_chart.png" alt="Option 1"
+                            class=" h-20 border-2 border-transparent rounded-md transition peer-checked:border-blue-500 peer-checked:ring-2 peer-checked:ring-blue-300">
+                        <div class="text-center font-[600]">
+                            Bar chart
+                        </div>
+                </div>
+                <div>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="graph_type" value="Line" class="hidden peer">
+                        <img src="../static/images/charts/line_chart.png" alt="Option 1"
+                            class=" h-20 border-2 border-transparent rounded-md transition peer-checked:border-blue-500 peer-checked:ring-2 peer-checked:ring-blue-300">
+                        <div class="text-center font-[600]">
+                            Line Chart
+                        </div>
+                </div>
+                <div>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="graph_type" value="Scatter" class="hidden peer">
+                        <img src="../static/images/charts/scatter_chart.png" alt="Option 1"
+                            class=" h-20 border-2 border-transparent rounded-md transition peer-checked:border-blue-500 peer-checked:ring-2 peer-checked:ring-blue-300">
+                        <div class="text-center font-[600]">
+                            Scatter Plot
+                        </div>
+                </div>
+                <div>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="graph_type" value="Box" class="hidden peer">
+                        <img src="../static/images/charts/box_plot.png" alt="Option 1"
+                            class=" h-20 border-2 border-transparent rounded-md transition peer-checked:border-blue-500 peer-checked:ring-2 peer-checked:ring-blue-300">
+                        <div class="text-center font-[600]">
+                            Box Plot
+                        </div>
+                </div>
+                <div class="items-center">
+                    <label class="cursor-pointer">
+                        <input type="radio" id="Graph_type" name="graph_type" value="Pie" class="hidden peer">
+                        <img src="../static/images/charts/Pie_chart.png" alt="Option 1"
+                            class=" h-20 border-2 border-transparent rounded-md transition peer-checked:border-blue-500 peer-checked:ring-2 peer-checked:ring-blue-300">
+                        <div class="text-center font-[600]">
+                            Pie Chart
+                        </div>
+
+                        <div id="dynamicDiv">
+                            <div>
+                                <input type="text" class="p-3" name="pie_column" placeholder="Column name">
+                            </div>
+                        </div>
+                </div>
+
+
+
+
+                <div>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="graph_type" value="Area" class="hidden peer" ">
+                        <img src=" ../static/images/charts/area_plot.png" alt="Option 1"
+                            class=" h-20 border-2 border-transparent rounded-md transition peer-checked:border-blue-500 peer-checked:ring-2 peer-checked:ring-blue-300">
+                        <div class="text-center font-[600]">
+                            Area plot
+                        </div>
+                </div>
+
+                <div class="flex flex-col justify-center">
+                    <Button type="submit" class="p-2 bg-blue-600 rounded-lg text-white">Revisualize</Button>
+                </div>
+
+            </div>
+        </form>
+
+        <div class="flex gap-4">
+            {% if plot_url %}
+            <div class="flex gap-5 mt-12">
+                <div id="graphDiv">
+                    <img id="visualization" src="data:image/png;base64,{{ plot_url }}" alt="">
+                </div>
+                <div class="h-[500px] overflow-scroll p-3">
+                    {{table|safe}}
+                </div>
+                <div id="save-visualization" class="flex flex-col justify-start gap-12 mt-5">
+                    <input type="hidden" name="plot_url" value="{{ plot_url }}">
+                    <div>
+                        <button onclick="updateGraph()" type="submit" class="bg-blue-500 text-white px-4 py-2 rounded min-w-[200px]">
+                            Update Graph
+                        </button>
+                    </div>
+
+                    <form method="POST" action="{{ url_for('main.save_visualization') }}">
+                        <input type="hidden" name="plot_url" value="{{ plot_url }}" id="current_plot_url">
+                        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded min-w-[200px]"
+                            onclick="setCurrentPlot()">
+                            Save Visualization
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const pieRadio = document.querySelector('input[value="Pie"]');
+            const dynamicDiv = document.getElementById('dynamicDiv');
+
+            pieRadio.addEventListener('change', function () {
+                dynamicDiv.style.display = this.checked ? 'block' : 'none';
+            });
+        });
+
+        function setCurrentPlot() {
+            const img = document.getElementById('visualization');
+            document.getElementById('current_plot_url').value = img.src;
+        }
+
+
+        function updateGraph() {
+            const table = document.querySelector('.table');
+            const graphImg = document.getElementById('visualization');
+
+            const headers = Array.from(table.rows[0].cells).map(cell => cell.textContent.trim());
+            const tableData = Array.from(table.rows).slice(1).map(row => {
+                const rowData = {};
+                Array.from(row.cells).forEach((cell, index) => {
+                    const value = cell.textContent.trim();
+                    rowData[headers[index]] = !isNaN(value) ? parseFloat(value) : value;
+                });
+                return rowData;
+            });
+
+            fetch('/update-graph', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    tableData: tableData,
+                    graphType: '{{ g_type }}',
+                    pieColumn: '{{ pie_col }}'
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        graphImg.src = `data:image/png;base64,${data.plot_url}`;
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+    </script>
+</body>
+
+</html>

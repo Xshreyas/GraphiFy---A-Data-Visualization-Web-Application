@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <style>
+        /* Add padding to table cells for spacing */
+        table.table-bordered td,
+        table.table-bordered th {
+            padding: 10px;
+            /* Adjust padding as needed for more or less space */
+        }
+
+        /* Optional: Add more styling for clearer spacing between columns */
+        table.table-bordered td {
+            border-right: 2px solid #ddd;
+            /* Extra border to emphasize column separation */
+        }
+
+        .bg-image {
+            background-image: url("{{url_for('static', filename='images/bg_image.jpg')}}");
+        }
+    </style>
+</head>
+
+<body class="font-sans h-screen bg-center" style="background-image: linear-gradient(90deg, #e0e7ff, #fce7f3 );">
+    <div class="flex-col justify-between">
+
+        <header class="text-center py-8">
+            <a href="{{url_for('main.index')}}">
+                <h1 class="text-4xl font-bold text-indigo-600"> Graphify </h1>
+            </a>
+        </header>
+
+
+        <form action="/csvfile" method="POST" enctype="multipart/form-data">
+            <div class="inline-flex place-content-around w-full">
+                <div class="grid place-content-center">
+                    <div>
+                        <div class="grid m-4 place-content-center">
+                            <label for="CSV_file" class="text-3xl font-bold">Select your CSV or Excel file</label>
+                        </div>
+
+                        <div class="flex items-center justify-center">
+                            <!-- file upload button -->
+                            <label for="file-upload" name="File"
+                                class="cursor-pointer bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">
+                                Upload File
+
+                            </label>
+                            <input id="file-upload" onchange="showUploadMessage()" type="file" accept=".csv, .xlsx"
+                                class="hidden" name="File" required>
+                        </div>
+
+                        <div class="grid place-content-center">
+                            <div id="uploadMessage" class="upload-message hidden">
+                                ✅ File selected! Ready to upload.
+                            </div>
+                        </div>
+
+                        <div class="grid place-content-center mt-12">
+                            <div class="inline-flex justify-evenly">
+                                <label for="col_skip" class="text-xl">Enter column names you want to skip : </label>
+                                <input type="text" name="col_skip" id="col_skip"
+                                    class="p-2 border border-black ml-4 hover:border-green-600 cursor-text rounded-lg">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center gap-3 mt-5 text-xl">
+                            <!-- submisson -->
+                            <button for="submit"
+                                class="w-1/2 bg-green-500 text-white px-6 py-4 rounded-md hover:bg-green-600">
+                                Submit
+                                <input type="submit" class="hidden" id="submit">
+                            </button>
+
+                            <button for="reset"
+                                class="w-1/2 bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600"
+                                onclick="resetform()">
+                                Reset
+                                <input type="reset" id="reset" class="hidden">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid place-content-center">
+                    <div class="inline-flex justify-center">
+                        <label for="Graph_type" class="text-xl font-serif">
+                            Select Graph Type
+                        </label>
+                    </div>
+                    <div class="mt-5">
+                        <select name="graph_type" id="Graph_type" onchange="pie_column_select()"
+                            aria-placeholder="Select the type of chart"
+                            class="font-serif p-2 rounded-lg bg-pink-200 px-7">
+                            <option value="Bar">Bar Chart</option>
+                            <option value="Line">Line Chart</option>
+                            <option value="Scatter">Scatter plot</option>
+                            <option value="Box">Box Plot</option>
+                            <option value="Pie">Pie Chart</option>
+                            <option value="Area">Area Plot</option>
+                        </select>
+                    </div>
+                    <div id="pie_col" class="hidden">
+                        <div>
+                            <label for="pie_col" class="my-3">
+                                Enter a column to visualize
+                            </label>
+                        </div>
+                        <div>
+                            <input type="text" class="p-3" name="pie_column">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    {% if plot_url %}
+    <div class="inline-flex place-content-stretch mt-12">
+        <div>
+            <img src="data:image/png;base64,{{ plot_url }}" alt="">
+        </div>
+        <div class="h-[500px] overflow-scroll p-3">
+            {{table|safe}}
+        </div>
+        <div id="save-visualization" class="flex justify-center mt-5">
+            <form method="POST" action="{{ url_for('main.save_visualization') }}">
+                <input type="hidden" name="plot_url" value="{{ plot_url }}">
+                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">
+                    Save Visualization
+                </button>
+                
+            </form>
+        </div>
+    </div>
+    {% endif %}
+    </div>
+
+
+    <script>
+        function resetform() {
+            window.location.href = '{{url_for("main.csv_html")}}'
+        }
+        function showUploadMessage() {
+            const message = document.getElementById('uploadMessage');
+            message.style.display = 'block';
+        }
+        function pie_column_select() {
+            const pie = document.getElementById('Graph_type')
+            const inp = document.getElementById('pie_col')
+            if (pie.value == 'Pie') {
+                inp.style.display = 'block';
+                inp.classList.remove("hidden")
+                inp.classList.add("grid", "place-content-center", "my-8")
+                inp.setAttribute("required", '')
+            }
+            else {
+                inp.style.display = 'none'
+                inp.removeAttribute("required")
+            }
+        }
+
+        function save_visual() {
+
+        }
+    </script>
+</body>
+
+</html>

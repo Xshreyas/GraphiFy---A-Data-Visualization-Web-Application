@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> Contact Form </title>
+    <link rel="stylesheet" href="../static/css/style.css"/>
+    <link rel="shortcut icon" href="./assets/logo/EasyCS.png" type="image/x-icon">
+  </head>
+  <body class="antialiased bg-gray-800">
+    <nav class="bg-gray-300 p-3 items-center inline-flex w-full text-black">
+      <div class="container flex min-w-full">
+          <div class="flex-grow">
+              <div class="flex gap-0">
+                  <div class="p-[1px] bg-red-700">
+                  </div>
+                  <a href="./index.html" class="grid place-content-start h-full mt-2">
+                      <h2 class="font-serif text-4xl ">EasyCS</h2>
+                  </a>
+              </div>
+          </div>
+          <!-- desktop Menu -->
+          <div class="md:inline-flex hidden px-5 py-3 text-gray-700 border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-800 dark:border-gray-700">
+              <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse gap-5">
+                  <li class="inline-flex items-center">
+                    <button onclick="openhome()">
+                        <a href="#" class="ms-1 text-2xl font-medium text-gray-700 hover:text-blue-600 md:ms-2 dark:text-gray-400 dark:hover:text-white">Home</a>
+                    </button>
+                  </li>
+                  <li>
+                    <div class="flex items-center">
+                      <button onclick="openprod()">
+                        <a href="#" class="ms-1 text-2xl font-medium text-gray-700 hover:text-blue-600 md:ms-2 dark:text-gray-400 dark:hover:text-white">Contents</a>
+                      </button>
+                    </div>
+                  </li>
+                  <li aria-current="page">
+                    <div class="flex items-center">
+                      <button onclick="openabout()">
+                        <a href="#" class="ms-1 text-2xl font-medium text-gray-700 hover:text-blue-600 md:ms-2 dark:text-gray-400 dark:hover:text-white">About us</a>
+                      </button>
+                    </div>
+                  </li>
+                  <li aria-current="page">
+                    <div class="flex items-center">
+                      <button onclick="opencont()">
+                        <a href="#" class="ms-1 text-2xl font-medium text-gray-700 hover:text-blue-600 md:ms-2 dark:text-gray-400 dark:hover:text-white">Contact us</a>
+                      </button>
+                    </div>
+                  </li>
+                </ol>
+          </div>
+          <!-- Mobile Menu -->
+           <div class="flex">
+              <button id="dropdownButton" class="bg-gray-800 text-xl block p-3 text-gray-400 hover:text-white rounded-md sm:hidden ease-in-out transition">
+                  Menu
+              </button>
+              <ul id="dropdownMenu" class="bg-gray-800 text-gray-400 hover:text-white hidden absolute right-1 border border-black rounded-md mt-[60px] w-[150px] px-[10px] py-[10px] text-xl ease-in-out transition">
+                   <li>
+                      <button onclick="openhome()" class="text-gray-400 hover:text-white p-[15px] w-full h-full  ease-in-out transition rounded-md">
+                          Home
+                      </button>
+                  </li>
+                   <hr>
+                   <li>
+                      <button onclick="openprod()" class="text-gray-400 hover:text-white p-[15px] w-full h-full ease-in-out transition rounded-md">
+                          Content
+                      </button>
+                   </li>
+                   <hr>
+                   <li>
+                      <button onclick="openabout()" class="text-gray-400 hover:text-white p-[15px] w-full ease-in-out transition rounded-md">
+                          About us
+                      </button>
+                   </li>
+                   <hr>
+                   <li>
+                      <button onclick="opencont()" class="text-gray-400 hover:text-white p-[15px] w-full ease-in-out transition rounded-md">
+                          Contact Us
+                      </button>
+                   </li>
+                   
+              </ul>
+          </div>
+      </div>
+  </nav>
+
+
+    <div class="grid place-content-center my-6 h-screen">
+      <div class="flex W-full-screen justify-center items-center">
+        <div class="flex flex-col md:flex-row mx-6 md:space-x-6 max-w-fit md:max-h-fit md:space-y-0 bg-cyan-700 md:max-w-4xl p-8 sm:p-12 rounded-xl shadow-lg text-white overflow-hidden">
+          <div class="flex flex-col space-y-8 justify-between">
+            <div>
+              <h1 class="font-bold text-4xl tracking-wider"> Contact Us </h1>
+              <p class="pt-2 text-cyan-100 text-sm">
+                Our team is happy to answer your queries regarding the site. Fill out the form and we'll be in touch as soon as possible..
+              </p>
+            </div>
+            <div class="flex flex-col space-y-6">
+              <div  class="inline-flex space-x-2 items-center">
+                  <ion-icon name="mail" class=" text-teal-300 text-xl"></ion-icon>
+                 <span> Contactquery@info.com </span>
+             </div>
+             <div  class="inline-flex space-x-2 items-center">
+              <ion-icon name="location" class=" text-teal-300 text-xl"></ion-icon>
+             <span> 11 West 21th Street, Pune road 721 NY </span>
+         </div>
+            </div>
+            <div class="flex space-x-4 text-lg">
+              <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+              <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+              <a href="#"><ion-icon name="logo-linkedin"></ion-icon></a>
+              <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+            </div>
+          </div>
+          <div class="relative">
+              <div class="absolute z-0 w-48 h-48 bg-teal-400 rounded-[50%]  -right-28 -top-28">
+              </div>
+              <div class="absolute z-0 w-60 h-60 bg-teal-400 rounded-full  -left-28 -bottom-48">
+              </div>
+              <div class=" relative z-10 bg-white rounded-xl shadow-lg p-8 text-gray-600 md:w-80"> 
+                  <form action="" class=" flex flex-col space-y-4">
+                      <div>
+                          <label for="" class="text-sm"> Your Name </label>
+  
+                      </div>
+                      <div>
+                          <input type="text" placeholder="Your Name" class="ring-1 ring-gray-300 w-full rounded-md px-4 py-2 mt-2 outline-none focus:ring-2 focus:ring-teal-300">
+  
+                      </div>
+                      <div>
+                          <div>
+                              <label for="" class="text-sm"> Email Address </label>
+      
+                          </div>
+                          <div>
+                              <input type="text" placeholder="Email Address" class="ring-1 ring-gray-300 w-full rounded-md px-4 py-2 mt-2 outline-none focus:ring-2 focus:ring-teal-300">
+      
+                          </div>
+  
+                      </div>
+                      <div>
+                          <div>
+                              <label for="" class="text-sm"> Message </label>
+      
+                          </div>
+                          <div>
+                              <textarea placeholder="Message" rows="4"  class="ring-1 ring-gray-300 w-full rounded-md px-4 py-2 mt-2 outline-none focus:ring-2 focus:ring-teal-300"></textarea>
+      
+                          </div>
+  
+                      </div>
+                      <button class="inline-block self-end bg-cyan-700 text-white font-bold  rounded-lg px-6 py-2  uppercase text-sm"> Send Message </button>
+                  </form>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <!-- Scripting part -->
+    <script>
+      document.getElementById('dropdownButton').addEventListener('click', function() {
+        const menu = document.getElementById('dropdownMenu');
+        menu.classList.toggle('hidden');
+        menu.classList.toggle('visible');
+      });
+
+      // Hide menu when clicking outside of it
+    document.addEventListener('click', function(event) {
+    const menu = document.getElementById('dropdownMenu');
+    const button = document.getElementById('dropdownButton');
+
+    if (!menu.contains(event.target) && !button.contains(event.target)) {
+      menu.classList.add('hidden');
+      menu.classList.remove('visible');
+    }
+    });
+
+    function openabout(){
+      window.open("about.html","_self");
+    }
+
+    function openprod(){
+      window.open("product.html","_self");
+    }
+
+    function openhome(){
+      window.open("index.html","_self");
+    }
+
+    function openteam(){
+      window.open("team.html","_self");
+    }
+
+    function opencont(){
+      window.open("contact.html","_self");
+    }
+    </script>
+  </body>
+</html>

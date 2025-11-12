@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body class="bg-gradient-to-br from-indigo-100 to-pink-100 font-sans">
+    <div class="grid place-content-center h-screen">
+        <div class="border border-black rounded-lg p-11 drop-shadow-lg">
+            <form action="{{url_for('main.login')}}" method="POST">
+                <div class="my-4">
+                    <label for="uname">Email</label><br>
+                    <input type="text" name="email" id="uname" class="px-2 py-1 hover:ring-2 focus:outline-none hover:ring-black focus:ring-transparent rounded-lg">
+                </div>
+                <div class="my-4">
+                    <label for="pass">Password</label><br>
+                    <input type="password" name="password" id="pass" class="px-2 py-1 hover:ring-2 focus:outline-none hover:ring-black focus:ring-transparent rounded-lg">
+                </div>
+                <div>
+                    <div>
+                        <button onclick="SubmitEvent" class="p-4 py-2 text-white bg-black font-semibold rounded-lg hover:bg-white  hover:text-black focus:outline-none hover:ring-2 hover:ring-gray-900 hover:ring-opacity-75">
+                            Login
+                          </button> 
+                    </div>
+                    <br>
+                    dont have an account?
+                    <div>
+                        <button onclick="register_btn" class="px-6 py-2 text-white my-1 bg-black font-semibold rounded-lg hover:bg-white  hover:text-black  focus:outline-none hover:ring-2 hover:ring-gray-900 hover:ring-opacity-75">
+                            Register here
+                          </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+<script>
+    function register_btn(){
+        window.location.href("{{url_for('main.register')}}");
+    }
+</script>
+</html>

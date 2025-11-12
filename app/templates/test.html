@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .radio-button-group label {
+            display: inline-block;
+            margin: 5px;
+            cursor:auto;
+        }
+
+        .radio-button-group input[type="radio"] {
+            display: none;
+            /* Hides the default radio button */
+        }
+
+        .radio-button-group img {
+            border: 2px solid transparent;
+            border-radius: 5px;
+            width: 100px;
+            height: auto;
+            transition: border-color 0.3s ease;
+        }
+
+        .radio-button-group input[type="radio"]:checked+img {
+            border-color: #007BFF;
+            /* Highlight border for the selected image */
+            box-shadow: 0 0 5px #007BFF;
+            /* Optional shadow effect */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="radio-button-group">
+        <label>
+            <input type="radio" name="option" value="1">
+            <img src="../static/images/beams-pricing.png" >
+        </label>
+        <label>
+            <input type="radio" name="option" value="2">
+            <img src="../static/images/bg_image.jpg">
+        </label>
+        <label>
+            <input type="radio" name="option" value="3">
+            <img src="../static/images/user.png">
+        </label>
+    </div>
+
+</body>
+
+</html>
